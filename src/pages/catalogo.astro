@@ -1,0 +1,300 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, categories } from '../data/catalog';
+import { Filter, SlidersHorizontal, Search } from 'lucide-react';
+---
+
+<Layout title="Catálogo de Artefatos" description="Explore o acervo completo da Alta Magia. Vidrarias, instrumentos e acessórios sagrados.">
+  <Header />
+
+  <main class="min-h-screen bg-obsidian relative py-12">
+    <!-- Background Textures -->
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-10 pointer-events-none z-0"></div>
+
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="flex flex-col lg:flex-row gap-8">
+        
+        <!-- Sidebar Filters -->
+        <aside class="w-full lg:w-72 flex-shrink-0">
+          <div class="sticky top-24 space-y-8 bg-obsidian-light/50 p-6 rounded-sm border border-copper-patina/20 backdrop-blur-md shadow-2xl">
+            <div class="flex items-center gap-2 text-aged-gold mb-4 border-b border-copper-patina/20 pb-4">
+              <SlidersHorizontal size={20} />
+              <h2 class="font-serif text-xl font-bold uppercase tracking-wider">Filtros</h2>
+            </div>
+
+            <!-- Search -->
+            <div class="space-y-3">
+              <label class="text-[10px] font-bold uppercase tracking-[0.2em] text-copper-patina/70">Buscar Artefato</label>
+              <div class="relative">
+                <input 
+                  type="text" 
+                  id="search-input"
+                  placeholder="Nome do artefato..."
+                  class="w-full bg-obsidian border border-copper-patina/30 rounded-sm py-3 pl-4 pr-10 text-muted-cream focus:outline-none focus:border-aged-gold transition-colors text-sm font-sans"
+                />
+                <Search class="absolute right-3 top-1/2 -translate-y-1/2 text-copper-patina/50" size={18} strokeWidth={1.5} />
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="space-y-3">
+              <label class="text-[10px] font-bold uppercase tracking-[0.2em] text-copper-patina/70">Categorias</label>
+              <div class="space-y-2">
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <div class="relative">
+                    <input type="checkbox" class="category-filter hidden" value="all" checked />
+                    <div class="w-5 h-5 border border-copper-patina/50 rounded-sm flex items-center justify-center group-hover:border-aged-gold transition-colors bg-obsidian shadow-[inset_0_0_5px_rgba(0,0,0,0.5)]">
+                      <div class="w-2.5 h-2.5 bg-aged-gold rounded-full opacity-100 check-indicator shadow-[0_0_8px_rgba(194,160,105,0.8)] transition-opacity duration-300"></div>
+                    </div>
+                  </div>
+                  <span class="text-sm text-muted-cream/70 group-hover:text-aged-gold transition-colors font-sans">Todas as Relíquias</span>
+                </label>
+                {categories.map(category => (
+                  <label class="flex items-center gap-3 cursor-pointer group">
+                    <div class="relative">
+                      <input type="checkbox" class="category-filter hidden" value={category.slug} />
+                      <div class="w-5 h-5 border border-copper-patina/50 rounded-sm flex items-center justify-center group-hover:border-aged-gold transition-colors bg-obsidian shadow-[inset_0_0_5px_rgba(0,0,0,0.5)]">
+                        <div class="w-2.5 h-2.5 bg-aged-gold rounded-full opacity-0 check-indicator shadow-[0_0_8px_rgba(194,160,105,0.8)] transition-opacity duration-300"></div>
+                      </div>
+                    </div>
+                    <span class="text-sm text-muted-cream/70 group-hover:text-aged-gold transition-colors font-sans">{category.name}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <!-- Price Range -->
+            <div class="space-y-4">
+              <label class="text-[10px] font-bold uppercase tracking-[0.2em] text-copper-patina/70">Preço Máximo</label>
+              <input 
+                type="range" 
+                id="price-range" 
+                min="0" 
+                max="5000" 
+                step="50" 
+                value="5000"
+                class="w-full accent-aged-gold cursor-pointer h-1.5 bg-obsidian rounded-full border border-copper-patina/20"
+              />
+              <div class="flex justify-between items-center text-[11px] font-serif tracking-widest">
+                <span class="text-copper-patina/40">R$ 0</span>
+                <span id="price-value" class="text-aged-gold font-bold px-2 py-1 border border-aged-gold/20 rounded-sm bg-aged-gold/5">R$ 5.000</span>
+              </div>
+            </div>
+
+            <!-- Reset -->
+            <button id="reset-filters" class="w-full py-3 mt-4 text-[10px] font-bold uppercase tracking-[0.3em] border border-aged-gold/30 text-aged-gold hover:bg-aged-gold hover:text-obsidian transition-all shadow-lg hover:shadow-aged-gold/20 active:scale-95">
+              Restaurar Sintonização
+            </button>
+          </div>
+        </aside>
+
+        <!-- Product Grid Section -->
+        <div class="flex-1">
+          <!-- Grid Header -->
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 border-b border-copper-patina/20 pb-6">
+            <div>
+              <h1 class="font-serif text-3xl text-aged-gold mb-1 text-shadow-gold tracking-tight">O Grande Acervo</h1>
+              <p class="text-sm text-muted-cream/60 font-sans italic">
+                Sintonizando <span id="product-count" class="text-aged-gold font-bold">{products.length}</span> artefatos sagrados
+              </p>
+            </div>
+            
+            <div class="flex items-center gap-3 self-end sm:self-auto">
+              <label class="text-[10px] font-bold uppercase tracking-[0.2em] text-copper-patina/70 whitespace-nowrap">Ordenar por:</label>
+              <select id="sort-select" class="bg-obsidian border border-copper-patina/30 rounded-sm py-2 px-4 text-[11px] font-bold uppercase tracking-widest text-aged-gold focus:outline-none focus:border-aged-gold transition-colors cursor-pointer shadow-lg">
+                <option value="featured">Destaques Arcanos</option>
+                <option value="price-low">Menor Oferenda</option>
+                <option value="price-high">Maior Oferenda</option>
+                <option value="name">Alfabeto (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- The Grid -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+            {products.map(product => (
+              <div 
+                class="product-item transition-all duration-500" 
+                data-category={product.categorySlug} 
+                data-price={product.price}
+                data-name={product.name.toLowerCase()}
+              >
+                <a href={`/produto/${product.slug}`} class="block group h-full">
+                  <ProductCard 
+                    title={product.name}
+                    price={product.price}
+                    image={product.imagePath}
+                    category={categories.find(c => c.slug === product.categorySlug)?.name || ''}
+                    badge={product.badge}
+                  />
+                </a>
+              </div>
+            ))}
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden flex-col items-center justify-center py-32 border border-dashed border-copper-patina/30 rounded-sm bg-obsidian-light/30 backdrop-blur-sm mt-8 animate-in fade-in zoom-in duration-500">
+            <Filter class="text-copper-patina/20 mb-6" size={80} strokeWidth={1} />
+            <h3 class="font-serif text-3xl text-aged-gold mb-3 text-shadow-gold">Nenhum artefato sintonizado</h3>
+            <p class="font-sans text-muted-cream/60 max-w-md text-center px-4">As energias atuais não revelaram artefatos com esses critérios. Tente ajustar sua busca ou limpar os filtros.</p>
+            <button class="mt-8 text-[10px] font-bold uppercase tracking-[0.3em] text-aged-gold hover:text-white transition-colors underline underline-offset-8" onclick="document.getElementById('reset-filters').click()">
+              Limpar todas as buscas
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // @ts-nocheck
+  const searchInput = document.getElementById('search-input');
+  const priceRange = document.getElementById('price-range');
+  const priceValue = document.getElementById('price-value');
+  const categoryFilters = document.querySelectorAll('.category-filter');
+  const sortSelect = document.getElementById('sort-select');
+  const resetBtn = document.getElementById('reset-filters');
+  const productGrid = document.getElementById('product-grid');
+  const productItems = document.querySelectorAll('.product-item');
+  const productCount = document.getElementById('product-count');
+  const emptyState = document.getElementById('empty-state');
+
+  function updateFilters() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const maxPrice = parseFloat(priceRange.value);
+    const selectedCategories = Array.from(categoryFilters)
+      .filter(input => input.checked)
+      .map(input => input.value);
+
+    let visibleCount = 0;
+
+    productItems.forEach(item => {
+      const name = item.dataset.name;
+      const price = parseFloat(item.dataset.price);
+      const category = item.dataset.category;
+
+      const matchesSearch = name.includes(searchTerm);
+      const matchesPrice = price <= maxPrice;
+      const matchesCategory = selectedCategories.includes('all') || selectedCategories.includes(category);
+
+      if (matchesSearch && matchesPrice && matchesCategory) {
+        item.style.display = 'block';
+        item.style.opacity = '0';
+        setTimeout(() => {
+          item.style.opacity = '1';
+        }, 10);
+        visibleCount++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    productCount.textContent = visibleCount;
+    if (visibleCount === 0) {
+      productGrid.style.display = 'none';
+      emptyState.classList.remove('hidden');
+      emptyState.classList.add('flex');
+    } else {
+      productGrid.style.display = 'grid';
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+      sortProducts();
+    }
+    
+    // Update visual check indicators
+    categoryFilters.forEach(input => {
+      const indicator = input.nextElementSibling.querySelector('.check-indicator');
+      if (input.checked) {
+        indicator.classList.remove('opacity-0');
+        indicator.classList.add('opacity-100');
+      } else {
+        indicator.classList.remove('opacity-100');
+        indicator.classList.add('opacity-0');
+      }
+    });
+  }
+
+  function sortProducts() {
+    const sortValue = sortSelect.value;
+    const itemsArray = Array.from(productItems).filter(item => item.style.display !== 'none');
+
+    itemsArray.sort((a, b) => {
+      if (sortValue === 'price-low') {
+        return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+      } else if (sortValue === 'price-high') {
+        return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+      } else if (sortValue === 'name') {
+        return a.dataset.name.localeCompare(b.dataset.name);
+      }
+      return 0; // Default or featured
+    });
+
+    itemsArray.forEach(item => productGrid.appendChild(item));
+  }
+
+  searchInput.addEventListener('input', updateFilters);
+  
+  priceRange.addEventListener('input', (e) => {
+    priceValue.textContent = `R$ ${parseFloat(e.target.value).toLocaleString('pt-BR')}`;
+    updateFilters();
+  });
+
+  categoryFilters.forEach(filter => {
+    filter.addEventListener('change', (e) => {
+      if (e.target.value === 'all' && e.target.checked) {
+        categoryFilters.forEach(f => { if (f.value !== 'all') f.checked = false; });
+      } else if (e.target.checked) {
+        document.querySelector('.category-filter[value="all"]').checked = false;
+      }
+      
+      // Ensure at least 'all' is checked if nothing else is
+      const anyChecked = Array.from(categoryFilters).some(f => f.checked);
+      if (!anyChecked) {
+        document.querySelector('.category-filter[value="all"]').checked = true;
+      }
+      
+      updateFilters();
+    });
+  });
+
+  sortSelect.addEventListener('change', sortProducts);
+
+  resetBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    priceRange.value = 5000;
+    priceValue.textContent = 'R$ 5.000';
+    categoryFilters.forEach(f => f.checked = f.value === 'all');
+    sortSelect.value = 'featured';
+    updateFilters();
+  });
+
+  // Initial update
+  updateFilters();
+</script>
+
+<style>
+  /* Custom Range Slider Styling */
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 2px;
+    background: #C2A069;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(194, 160, 105, 0.5);
+    border: 1px solid rgba(0,0,0,0.5);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    height: 18px;
+    width: 18px;
+    border-radius: 2px;
+    background: #C2A069;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(194, 160, 105, 0.5);
+    border: 1px solid rgba(0,0,0,0.5);
+  }
+</style>

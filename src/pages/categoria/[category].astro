@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { categories, products } from '../../data/catalog';
+import { Sparkles } from 'lucide-react';
+
+export async function getStaticPaths() {
+  return categories.map((category) => {
+    // Filter products for this specific category
+    const categoryProducts = products.filter((p) => p.categorySlug === category.slug);
+    return {
+      params: { category: category.slug },
+      props: { category, categoryProducts },
+    };
+  });
+}
+
+const { category, categoryProducts } = Astro.props;
+---
+
+<Layout 
+  title={`${category.name} | O Tomo da Alta Magia`}
+  description={category.description}
+>
+  <Header />
+
+  <main class="min-h-screen bg-obsidian relative">
+    <!-- Esoteric Background Textures -->
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-10 pointer-events-none z-0"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#1A1A1A_0%,_#0A0A0B_100%)] pointer-events-none z-0"></div>
+
+    <div class="container mx-auto px-4 py-16 relative z-10">
+      
+      <!-- Category Header -->
+      <div class="mb-16 text-center flex flex-col items-center">
+        <!-- Mystical Iconography -->
+        <div class="mb-6 text-aged-gold opacity-80 flex items-center justify-center gap-4">
+          <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-aged-gold"></div>
+          <Sparkles size={24} strokeWidth={1} />
+          <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-aged-gold"></div>
+        </div>
+
+        <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-aged-gold mb-6 text-shadow-gold tracking-wide">
+          {category.name}
+        </h1>
+        
+        <p class="font-sans text-xl text-muted-cream/80 max-w-2xl leading-relaxed italic border-l-2 border-r-2 border-copper-patina/30 px-8">
+          "{category.description}"
+        </p>
+      </div>
+
+      <!-- Products Grid -->
+      {categoryProducts.length > 0 ? (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10">
+          {categoryProducts.map((product) => (
+            <a href={`/produto/${product.slug}`} class="block group">
+              <ProductCard 
+                title={product.name}
+                price={product.price}
+                image={product.imagePath}
+                category={category.name}
+                badge={product.badge}
+              />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-20 border border-copper-patina/20 rounded-sm bg-obsidian-light/50 backdrop-blur-sm">
+          <p class="font-serif text-2xl text-aged-gold mb-4">O Tomo está Vazio</p>
+          <p class="font-sans text-muted-cream/70">Nenhum artefato foi encontrado nesta seção no momento atual da forja.</p>
+        </div>
+      )}
+    </div>
+  </main>
+</Layout>

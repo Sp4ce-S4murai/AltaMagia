@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, categories } from '../data/catalog';
+
+// Select top 4 products for the featured section
+const featuredProducts = products.slice(0, 4);
+
+// Helper function to get category name by slug
+const getCategoryName = (slug: string) => {
+  return categories.find(c => c.slug === slug)?.name || 'Desconhecido';
+};
+---
+
+<Layout title="O Ateliê" description="O ateliê definitivo para artesãos da cultura. Artefatos e acessórios esotéricos legalizados.">
+  <Header />
+  
+  <main>
+    <Hero />
+    
+    <!-- Featured Products Section -->
+    <section class="py-24 bg-obsidian relative border-y border-copper-patina/20">
+      <!-- Background Textures -->
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-10 pointer-events-none z-0"></div>
+      
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-copper-patina/20 pb-6">
+          <div>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-aged-gold mb-4 text-shadow-gold">
+              Acervo Sagrado
+            </h2>
+            <p class="font-sans text-xl text-muted-cream/80 max-w-xl italic">
+              Relíquias forjadas para os rituais mais exigentes.
+            </p>
+          </div>
+          
+          <a href="/catalogo" class="font-serif text-lg tracking-widest uppercase text-copper-patina hover:text-aged-gold transition-colors group flex items-center gap-2">
+            Ver Catálogo Completo
+            <span class="inline-block transform group-hover:translate-x-2 transition-transform">→</span>
+          </a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+          {featuredProducts.map(product => (
+            <a href={`/produto/${product.slug}`} class="block group">
+              <ProductCard 
+                title={product.name}
+                price={product.price}
+                image={product.imagePath}
+                category={getCategoryName(product.categorySlug)}
+                badge={product.badge}
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian border-t border-copper-patina/20 pt-20 pb-10 relative overflow-hidden">
+    <!-- Subtle alchemy circles in background -->
+    <div class="absolute -right-64 -bottom-64 w-[800px] h-[800px] border border-aged-gold/5 rounded-full pointer-events-none"></div>
+    <div class="absolute -right-32 -bottom-32 w-[600px] h-[600px] border border-copper-patina/5 rounded-full pointer-events-none"></div>
+    
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
+        <div class="col-span-1 md:col-span-2">
+          <span class="font-serif text-3xl font-black text-aged-gold mb-6 block tracking-widest text-shadow-gold">Alta Magia</span>
+          <p class="font-sans text-lg text-muted-cream/70 max-w-sm leading-relaxed">
+            Elevando o padrão da cultura de forma 100% legalizada. Mais do que um ateliê, uma jornada alquímica sensorial para mentes exigentes.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-serif font-bold text-aged-gold mb-6 uppercase tracking-[0.2em] text-sm">O Tomo</h4>
+          <ul class="space-y-4 font-sans text-lg">
+            <li><a href="/categoria/sedas-e-papeis" class="text-muted-cream/70 hover:text-copper-patina transition-colors">Sedas & Papéis</a></li>
+            <li><a href="/categoria/vidrarias-alquimicas" class="text-muted-cream/70 hover:text-copper-patina transition-colors">Vidrarias Alquímicas</a></li>
+            <li><a href="/categoria/vaporizadores" class="text-muted-cream/70 hover:text-copper-patina transition-colors">Vaporizadores</a></li>
+            <li><a href="/categoria/instrumentos" class="text-muted-cream/70 hover:text-copper-patina transition-colors">Instrumentos Sagrados</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-serif font-bold text-aged-gold mb-6 uppercase tracking-[0.2em] text-sm">A Ordem</h4>
+          <ul class="space-y-4 font-sans text-lg">
+            <li><a href="/faq" class="text-muted-cream/70 hover:text-copper-patina transition-colors">Sabedoria Oculta (FAQ)</a></li>
+            <li><a href="/envios" class="text-muted-cream/70 hover:text-copper-patina transition-colors">Rotas de Transporte</a></li>
+            <li><a href="/contato" class="text-muted-cream/70 hover:text-copper-patina transition-colors">Invoque-nos</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-copper-patina/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-muted-cream/50 text-sm font-sans">
+        <p>&copy; {new Date().getFullYear()} Círculo Alta Magia. Todos os direitos reservados. 18+ Apenas acessórios legais.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-copper-patina transition-colors">Os Tratados (Termos)</a>
+          <a href="#" class="hover:text-copper-patina transition-colors">O Segredo (Privacidade)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</Layout>

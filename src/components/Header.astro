@@ -1,0 +1,63 @@
+---
+import { ShoppingCart, Menu, Search, Leaf } from 'lucide-react';
+
+const navLinks = [
+  { name: 'Catálogo', href: '/catalogo' },
+  { name: 'Sedas & Papéis', href: '/categoria/sedas-e-papeis' },
+  { name: 'Vidrarias', href: '/categoria/vidrarias-alquimicas' },
+  { name: 'Vaporizadores', href: '/categoria/vaporizadores' },
+  { name: 'Instrumentos', href: '/categoria/instrumentos' },
+];
+---
+
+<header class="sticky top-0 z-50 w-full bg-obsidian/95 backdrop-blur-sm border-b border-copper-patina/20 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+  <!-- Subtle top decorative border -->
+  <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-aged-gold/30 to-transparent"></div>
+  
+  <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+    <!-- Mobile Menu Button -->
+    <button class="md:hidden p-2 -ml-2 text-aged-gold/70 hover:text-aged-gold transition-colors">
+      <Menu size={24} strokeWidth={1.5} />
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <!-- Logo -->
+    <a href="/" class="flex-shrink-0 flex items-center gap-3 group">
+      <Leaf class="text-copper-patina/80 group-hover:text-aged-gold transition-colors" size={28} strokeWidth={1.5} />
+      <span class="font-serif text-2xl md:text-3xl font-black tracking-wider text-aged-gold text-shadow-gold">
+        Alta Magia
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex flex-1 justify-center items-center gap-10">
+      {navLinks.map(link => (
+        <a 
+          href={link.href}
+          class="text-lg font-medium text-aged-gold/80 hover:text-aged-gold transition-colors relative after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:h-[1px] after:w-0 hover:after:w-full after:bg-aged-gold after:transition-all after:duration-500 pb-1"
+        >
+          {link.name}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Icons / Actions -->
+    <div class="flex items-center gap-3 md:gap-5">
+      <button class="p-2 text-aged-gold/80 hover:text-aged-gold transition-colors">
+        <Search size={22} strokeWidth={1.5} />
+        <span class="sr-only">Buscar Textos Sagrados</span>
+      </button>
+      
+      <button class="relative p-2 text-aged-gold/80 hover:text-aged-gold transition-colors group">
+        <ShoppingCart size={22} strokeWidth={1.5} />
+        <span class="absolute top-0 right-0 h-4 w-4 bg-copper-patina text-[10px] font-bold flex items-center justify-center rounded-full text-obsidian shadow-[0_0_8px_rgba(166,126,79,0.8)] group-hover:scale-110 transition-transform">
+          3
+        </span>
+        <span class="sr-only">Bolsa de Artefatos</span>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Subtle bottom decorative border -->
+  <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-copper-patina/20 to-transparent"></div>
+</header>

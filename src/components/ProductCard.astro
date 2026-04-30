@@ -1,0 +1,61 @@
+---
+import { ShoppingCart } from 'lucide-react';
+
+interface Props {
+  title: string;
+  price: number;
+  image: string;
+  category: string;
+  badge?: string;
+}
+
+const { title, price, image, category, badge } = Astro.props;
+
+const formattedPrice = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+}).format(price);
+---
+
+<article class="group relative flex flex-col bg-obsidian-light/80 rounded-sm overflow-hidden border border-copper-patina/20 hover:border-aged-gold/60 transition-all duration-500 shadow-lg shadow-black/50">
+  
+  {/* Inner decorative border */}
+  <div class="absolute inset-1 border border-aged-gold/5 pointer-events-none rounded-sm z-10"></div>
+  
+  {/* Image Container */}
+  <div class="relative aspect-square overflow-hidden bg-obsidian border-b border-copper-patina/20 p-2">
+    {badge && (
+      <div class="absolute top-4 left-4 z-20 px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-obsidian uppercase bg-gradient-to-r from-aged-gold to-[#D4AF37] shadow-[0_0_10px_rgba(194,160,105,0.5)] rounded-sm">
+        {badge}
+      </div>
+    )}
+    
+    <div class="relative w-full h-full overflow-hidden rounded-sm border border-copper-patina/10">
+      <img 
+        src={image} 
+        alt={title}
+        class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110 filter sepia-[0.2] contrast-125"
+        loading="lazy"
+      />
+      {/* Mystical Overlay on Hover */}
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+    </div>
+  </div>
+
+  {/* Content */}
+  <div class="p-6 flex flex-col flex-1 relative z-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] bg-blend-overlay">
+    <span class="text-[11px] font-serif tracking-[0.2em] text-copper-patina uppercase mb-2">{category}</span>
+    
+    <h3 class="font-serif text-xl font-bold text-muted-cream mb-3 line-clamp-2 group-hover:text-aged-gold transition-colors leading-snug">
+      {title}
+    </h3>
+    
+    <div class="mt-auto flex items-center justify-between pt-5 border-t border-aged-gold/10">
+      <span class="font-serif text-xl md:text-2xl font-bold text-aged-gold">{formattedPrice}</span>
+      
+      <button class="relative group/btn flex items-center justify-center p-3 border border-copper-patina/40 text-copper-patina hover:bg-aged-gold hover:text-obsidian hover:border-aged-gold transition-all duration-300 rounded-sm" aria-label={`Adicionar ${title} à bolsa`}>
+        <ShoppingCart size={20} strokeWidth={1.5} />
+      </button>
+    </div>
+  </div>
+</article>

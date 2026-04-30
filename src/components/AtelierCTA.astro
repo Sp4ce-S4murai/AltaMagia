@@ -1,0 +1,32 @@
+---
+import { Compass } from 'lucide-react';
+---
+
+<a href="/catalogo" class="group relative inline-flex items-center justify-center p-[2px] transition-all duration-500 hover:scale-[1.02] active:scale-95">
+  <!-- Outer Gold Filigree/Glow -->
+  <span class="absolute inset-0 bg-gradient-to-tr from-aged-gold via-transparent to-aged-gold opacity-50 blur-sm rounded-sm group-hover:opacity-100 transition-opacity duration-500"></span>
+  
+  <!-- Copper Frame -->
+  <span class="relative flex items-center justify-center bg-gradient-to-b from-[#8C6040] to-[#5A3820] p-[2px] rounded-sm w-full h-full shadow-[inset_0_0_8px_rgba(0,0,0,0.8)] border border-copper-patina/50">
+    
+    <!-- Emerald Glass Insert -->
+    <span class="relative flex items-center justify-center gap-3 px-8 py-4 bg-[#0A1F18] border border-[#1A3F30] rounded-sm w-full h-full overflow-hidden shadow-[inset_0_0_20px_rgba(0,0,0,0.9)]">
+      
+      <!-- Subtle internal glare/texture -->
+      <span class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"></span>
+      <span class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#2A6F50] to-transparent"></span>
+      
+      <Compass class="text-aged-gold relative z-10 group-hover:rotate-45 transition-transform duration-700" size={24} strokeWidth={1.5} />
+      
+      <span class="font-serif text-lg tracking-widest text-aged-gold relative z-10 text-shadow-gold">
+        EXPLORAR O ATELIÊ
+      </span>
+      
+      <!-- Decorative corners inside -->
+      <span class="absolute top-1 left-1 w-2 h-2 border-t border-l border-aged-gold/40"></span>
+      <span class="absolute top-1 right-1 w-2 h-2 border-t border-r border-aged-gold/40"></span>
+      <span class="absolute bottom-1 left-1 w-2 h-2 border-b border-l border-aged-gold/40"></span>
+      <span class="absolute bottom-1 right-1 w-2 h-2 border-b border-r border-aged-gold/40"></span>
+    </span>
+  </span>
+</a>

@@ -1,0 +1,165 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import { products, categories } from '../../data/catalog';
+import { ShoppingCart, Check, X, ShieldCheck } from 'lucide-react';
+
+export async function getStaticPaths() {
+  return products.map((product) => {
+    const category = categories.find((c) => c.slug === product.categorySlug);
+    return {
+      params: { slug: product.slug },
+      props: { product, category },
+    };
+  });
+}
+
+const { product, category } = Astro.props;
+
+const formattedPrice = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+}).format(product.price);
+---
+
+<Layout 
+  title={`${product.name} | Alta Magia`}
+  description={product.description}
+>
+  <Header />
+
+  <main class="min-h-screen bg-obsidian relative py-12">
+    <!-- Esoteric Background -->
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none z-0"></div>
+
+    <div class="container mx-auto px-4 relative z-10 max-w-6xl">
+      
+      <!-- Breadcrumbs -->
+      <nav class="flex text-sm text-muted-cream/60 font-sans mb-8" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-3">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-aged-gold transition-colors">O Ateliê</a>
+          </li>
+          <li>
+            <div class="flex items-center">
+              <span class="mx-2 text-copper-patina/50">/</span>
+              {category ? (
+                <a href={`/categoria/${category.slug}`} class="hover:text-aged-gold transition-colors">
+                  {category.name}
+                </a>
+              ) : (
+                <span>Desconhecido</span>
+              )}
+            </div>
+          </li>
+          <li aria-current="page">
+            <div class="flex items-center">
+              <span class="mx-2 text-copper-patina/50">/</span>
+              <span class="text-aged-gold">{product.name}</span>
+            </div>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- 2-Column Product Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+        
+        <!-- Left Column: Image Gallery -->
+        <div class="relative w-full aspect-square md:aspect-[4/5] bg-obsidian-light border border-copper-patina/20 rounded-sm overflow-hidden shadow-2xl shadow-black/80">
+          <!-- Decorative Frame -->
+          <div class="absolute inset-2 border border-aged-gold/10 pointer-events-none z-20"></div>
+          
+          {product.badge && (
+            <div class="absolute top-6 left-6 z-30 px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-obsidian uppercase bg-gradient-to-r from-aged-gold to-[#D4AF37] shadow-[0_0_15px_rgba(194,160,105,0.4)] rounded-sm">
+              {product.badge}
+            </div>
+          )}
+          
+          <img 
+            src={product.imagePath} 
+            alt={product.name}
+            class="absolute inset-0 w-full h-full object-cover filter sepia-[0.1] contrast-[1.15]"
+          />
+          <!-- Inner Shadow Overlay -->
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_40%,_rgba(10,10,11,0.8)_100%)] z-10 pointer-events-none"></div>
+        </div>
+
+        <!-- Right Column: Product Details -->
+        <div class="flex flex-col justify-center">
+          {category && (
+            <span class="font-serif text-sm tracking-[0.2em] text-copper-patina uppercase mb-4 block">
+              {category.name}
+            </span>
+          )}
+          
+          <h1 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-aged-gold mb-6 text-shadow-gold leading-tight">
+            {product.name}
+          </h1>
+          
+          <div class="text-3xl md:text-4xl font-serif font-bold text-muted-cream mb-8">
+            {formattedPrice}
+          </div>
+
+          <div class="prose prose-invert prose-p:font-sans prose-p:text-lg prose-p:text-muted-cream/80 prose-p:leading-relaxed mb-10 border-l-2 border-copper-patina/30 pl-6">
+            <p>{product.description}</p>
+          </div>
+
+          <!-- Stock Status -->
+          <div class="flex items-center gap-2 mb-8 font-sans">
+            {product.stock ? (
+              <>
+                <Check class="text-green-600" size={20} />
+                <span class="text-green-500 font-medium">Disponível no Acervo</span>
+              </>
+            ) : (
+              <>
+                <X class="text-red-500" size={20} />
+                <span class="text-red-400 font-medium">Artefato Esgotado</span>
+              </>
+            )}
+          </div>
+
+          <!-- Add to Cart CTA (Ornate Style) -->
+          <button 
+            disabled={!product.stock}
+            class={`group relative inline-flex items-center justify-center p-[2px] transition-all duration-500 w-full md:w-auto ${!product.stock ? 'opacity-50 cursor-not-allowed grayscale' : 'hover:scale-[1.02] active:scale-95'}`}
+          >
+            <!-- Outer Gold Filigree/Glow -->
+            <span class="absolute inset-0 bg-gradient-to-tr from-aged-gold via-transparent to-aged-gold opacity-30 blur-sm rounded-sm group-hover:opacity-80 transition-opacity duration-500"></span>
+            
+            <!-- Copper Frame -->
+            <span class="relative flex items-center justify-center bg-gradient-to-b from-[#8C6040] to-[#5A3820] p-[2px] rounded-sm w-full h-full shadow-[inset_0_0_8px_rgba(0,0,0,0.8)] border border-copper-patina/50">
+              
+              <!-- Dark Inset -->
+              <span class="relative flex items-center justify-center gap-3 px-8 py-5 bg-obsidian border border-[#2A1F18] rounded-sm w-full h-full overflow-hidden shadow-[inset_0_0_20px_rgba(0,0,0,0.9)]">
+                
+                <ShoppingCart class="text-aged-gold relative z-10" size={20} />
+                
+                <span class="font-serif text-lg tracking-widest text-aged-gold relative z-10 text-shadow-gold uppercase">
+                  {product.stock ? 'Adicionar ao Arsenal' : 'Esgotado'}
+                </span>
+                
+                <!-- Decorative corners -->
+                <span class="absolute top-1 left-1 w-2 h-2 border-t border-l border-aged-gold/40"></span>
+                <span class="absolute bottom-1 right-1 w-2 h-2 border-b border-r border-aged-gold/40"></span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Guarantees -->
+          <div class="mt-12 flex flex-col gap-4 border-t border-copper-patina/20 pt-8">
+            <div class="flex items-center gap-3 text-muted-cream/60">
+              <ShieldCheck size={20} class="text-copper-patina" />
+              <span class="font-sans text-sm">Artefato 100% Original e Legalizado</span>
+            </div>
+            <div class="flex items-center gap-3 text-muted-cream/60">
+              <ShieldCheck size={20} class="text-copper-patina" />
+              <span class="font-sans text-sm">Embalagem Oculta e Segura</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

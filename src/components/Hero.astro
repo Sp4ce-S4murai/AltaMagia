@@ -1,0 +1,65 @@
+---
+import AtelierCTA from './AtelierCTA.astro';
+import { Sparkles } from 'lucide-react';
+---
+
+<section class="relative w-full min-h-[90vh] flex items-center justify-center py-20 overflow-hidden bg-obsidian">
+  <!-- Alchemy Table Background Textures -->
+  <div class="absolute inset-0 z-0">
+    <!-- Deep shadowy base -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#1A1A1A_0%,_#0A0A0B_100%)]"></div>
+    
+    <!-- Stone/Wood texture overlay -->
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-20"></div>
+    
+    <!-- Constellation / Mystical Map overlay (subtle) -->
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+    
+    <!-- Glows -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-aged-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+  </div>
+
+  <div class="container mx-auto px-4 relative z-10 flex justify-center">
+    
+    <!-- Central Engraved Alchemy Board -->
+    <div class="relative w-full max-w-4xl p-1">
+      <!-- Outer gold border -->
+      <div class="absolute inset-0 border border-aged-gold/30 rounded-sm"></div>
+      <div class="absolute inset-1 border border-copper-patina/20 rounded-sm"></div>
+      
+      <!-- Inner content area with dark wood/stone feel -->
+      <div class="relative bg-obsidian-light/90 backdrop-blur-md px-8 py-16 md:px-16 md:py-24 border-2 border-aged-gold/10 shadow-[inset_0_0_50px_rgba(0,0,0,0.8)] rounded-sm overflow-hidden flex flex-col items-center text-center">
+        
+        <!-- Corner decorations -->
+        <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-aged-gold/50 rounded-tl-lg"></div>
+        <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-aged-gold/50 rounded-tr-lg"></div>
+        <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-aged-gold/50 rounded-bl-lg"></div>
+        <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-aged-gold/50 rounded-br-lg"></div>
+
+        <!-- Mystical Iconography -->
+        <div class="mb-8 text-aged-gold opacity-80 flex items-center justify-center gap-4">
+          <div class="h-[1px] w-16 bg-gradient-to-r from-transparent to-aged-gold"></div>
+          <Sparkles size={28} strokeWidth={1} />
+          <div class="h-[1px] w-16 bg-gradient-to-l from-transparent to-aged-gold"></div>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-aged-gold max-w-3xl leading-[1.1] mb-8 text-shadow-gold">
+          Eleve sua <span class="text-copper-patina block md:inline">Experiência</span> ao Nível da Alta Magia
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="font-sans text-xl md:text-2xl text-muted-cream max-w-2xl mb-12 leading-relaxed font-light">
+          Descubra o arsenal definitivo. Vidrarias forjadas pelo fogo, extratos purificados e artefatos esotéricos selecionados para as sessões mais sagradas.
+        </p>
+
+        <!-- CTA -->
+        <div class="mt-4">
+          <AtelierCTA />
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+</section>
